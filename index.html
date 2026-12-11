@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Launch Pad</title>
+<meta name="claude:search" content="An animated app-launcher pad. Pulsing central button opens a search grid of app icons with glow and ripple effects; pick an app to open it, download a Windows desktop shortcut (.url file) for it, or dial a phone number. Works on Windows and Android.">
+<meta name="theme-color" content="#101425">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Launch Pad">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c8dff'/%3E%3Cstop offset='1' stop-color='%23ff7ab8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%23101425'/%3E%3Ccircle cx='50' cy='50' r='34' fill='url(%23g)'/%3E%3Ctext x='50' y='62' font-size='40' text-anchor='middle' fill='white'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c8dff'/%3E%3Cstop offset='1' stop-color='%23ff7ab8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%23101425'/%3E%3Ccircle cx='50' cy='50' r='34' fill='url(%23g)'/%3E%3Ctext x='50' y='62' font-size='40' text-anchor='middle' fill='white'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Launch%20Pad%22%2C%22short_name%22%3A%22Launch%20Pad%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23101425%22%2C%22theme_color%22%3A%22%23101425%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520100%2520100%27%253E%253Cdefs%253E%253ClinearGradient%2520id%3D%27g%27%2520x1%3D%270%27%2520y1%3D%270%27%2520x2%3D%271%27%2520y2%3D%271%27%253E%253Cstop%2520offset%3D%270%27%2520stop-color%3D%27%25236c8dff%27%2F%253E%253Cstop%2520offset%3D%271%27%2520stop-color%3D%27%2523ff7ab8%27%2F%253E%253C%2Flineargradient%253E%253C%2Fdefs%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2722%27%2520fill%3D%27%2523101425%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2734%27%2520fill%3D%27url(%2523g)%27%2F%253E%253Ctext%2520x%3D%2750%27%2520y%3D%2762%27%2520font-size%3D%2740%27%2520text-anchor%3D%27middle%27%2520fill%3D%27white%27%253E%25F0%259F%259A%2580%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
+<style>
+:root{color-scheme:light;--bg:#101425;--bg2:#1a2040;--fg:#eef1ff;--muted:#8d96c2;--card:#1b2140;--line:#2c3464;--accent:#6c8dff;--accent2:#ff7ab8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;min-height:100%;background:radial-gradient(circle at 50% -10%,var(--bg2),var(--bg) 60%);color:var(--fg);font:16px/1.4 system-ui,sans-serif;overflow-x:hidden}
+main{max-width:30rem;margin:auto;padding:2.5rem 1.2rem 3rem;text-align:center}
+h1{font-size:1.8rem;margin:.2rem 0 .3rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{color:var(--muted);margin:0 0 2rem}
+#start{position:relative;width:9.5rem;height:9.5rem;border-radius:50%;border:0;background:linear-gradient(145deg,var(--accent),#3f52c7);color:#fff;font:700 1.1rem system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 0 rgba(108,141,255,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(108,141,255,.55)}70%{box-shadow:0 0 0 22px rgba(108,141,255,0)}100%{box-shadow:0 0 0 0 rgba(108,141,255,0)}}
+#start:active{transform:scale(.96)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s linear;pointer-events:none}
+@keyframes rip{to{transform:scale(3);opacity:0}}
+#ask{margin-top:2rem;opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}
+#ask.show{opacity:1;transform:none}
+input{width:100%;padding:.85rem 1rem;border-radius:.8rem;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;outline:none;transition:border-color .2s}
+input:focus{border-color:var(--accent)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4rem,1fr));gap:.7rem;margin-top:1.1rem}
+.app{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.9rem .5rem;cursor:pointer;opacity:0;transform:translateY(10px) scale(.95);animation:in .4s forwards;display:flex;flex-direction:column;align-items:center;gap:.4rem;transition:border-color .2s,transform .15s}
+.app:hover,.app:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.app:active{transform:scale(.95)}
+@keyframes in{to{opacity:1;transform:none}}
+.icon{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:linear-gradient(145deg,var(--accent),var(--accent2))}
+.name{font-size:.82rem;color:var(--fg)}
+.panel{margin-top:1rem;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem;opacity:0;max-height:0;overflow:hidden;transition:opacity .3s,max-height .3s}
+.panel.open{opacity:1;max-height:14rem}
+.row{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+button.act{flex:1;min-width:8rem;padding:.65rem;border-radius:.6rem;border:1px solid var(--line);background:#242b52;color:var(--fg);font:inherit;cursor:pointer;transition:background .2s}
+button.act:hover{background:#2e3666}
+button.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));border:0;color:#111}
+small{color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Launch Pad</h1>
+<p class="sub">One button, any app, any call.</p>
+<button id="start">Open an app</button>
+<section id="ask">
+<input id="q" placeholder="Type an app name, or a phone number" autocomplete="off">
+<div id="grid"></div>
+</section>
+</main>
+<script>
+const apps=[
+["YouTube","🎬","https://www.youtube.com","youtube://"],["WhatsApp","💬","https://wa.me","whatsapp://send"],
+["Instagram","📷","https://www.instagram.com","instagram://app"],["Facebook","📘","https://www.facebook.com","fb://"],
+["Gmail","✉️","https://mail.google.com","googlegmail://"],["Maps","📍","https://maps.google.com","geo:0,0"],
+["Spotify","🎵","https://open.spotify.com","spotify://"],["Telegram","📨","https://t.me","tg://"],
+["X","✖️","https://x.com","twitter://"],["Snapchat","👻","https://www.snapchat.com","snapchat://"]
+];
+const $=id=>document.getElementById(id);
+const start=$("start"),ask=$("ask"),grid=$("grid"),q=$("q");
+
+start.addEventListener("click",e=>{
+  const r=document.createElement("span");
+  r.className="ripple";
+  const rect=start.getBoundingClientRect();
+  r.style.left=(e.clientX-rect.left-10)+"px";
+  r.style.top=(e.clientY-rect.top-10)+"px";
+  r.style.width=r.style.height="20px";
+  start.appendChild(r);
+  setTimeout(()=>r.remove(),600);
+  ask.classList.add("show");
+  render("");
+  q.focus();
+});
+
+function closeOthers(except){
+  [...grid.querySelectorAll(".panel.open")].forEach(p=>{if(p!==except)p.classList.remove("open")});
+}
+
+function makeShortcutBlob(url){
+  return new Blob(["[InternetShortcut]\r\nURL="+url+"\r\n"],{type:"application/octet-stream"});
+}
+
+function tryOpen(deepLink,webUrl){
+  if(!deepLink){window.open(webUrl,"_blank","noopener");return}
+  let left=false;
+  const onHide=()=>{left=true};
+  document.addEventListener("visibilitychange",onHide,{once:true});
+  window.location.href=deepLink;
+  setTimeout(()=>{
+    document.removeEventListener("visibilitychange",onHide);
+    if(!left)window.open(webUrl,"_blank","noopener");
+  },900);
+}
+
+function appCard(name,icon,url,deepLink,delay){
+  const card=document.createElement("div");
+  card.className="app";
+  card.style.animationDelay=delay+"ms";
+  card.tabIndex=0;
+  card.innerHTML='<div class="icon">'+icon+'</div><div class="name">'+name+'</div>';
+  const panel=document.createElement("div");
+  panel.className="panel";
+  panel.innerHTML='<small>Tries to open the '+name+' app on your phone first; if it isn\u2019t installed, opens the website instead.</small>'+
+    '<div class="row">'+
+    '<button class="act primary" data-act="open">Open now</button>'+
+    '<button class="act" data-act="dl">Desktop shortcut (Windows)</button>'+
+    '</div>';
+  card.addEventListener("click",()=>{
+    const open=panel.classList.contains("open");
+    closeOthers(panel);
+    panel.classList.toggle("open",!open);
+  });
+  panel.querySelector('[data-act="open"]').addEventListener("click",ev=>{ev.stopPropagation();tryOpen(deepLink,url)});
+  panel.querySelector('[data-act="dl"]').addEventListener("click",ev=>{
+    ev.stopPropagation();
+    const blob=makeShortcutBlob(url);
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=name+".url";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  });
+  const wrap=document.createElement("div");
+  wrap.append(card,panel);
+  return wrap;
+}
+
+function callCard(number,delay){
+  const card=document.createElement("div");
+  card.className="app";
+  card.style.animationDelay=delay+"ms";
+  card.tabIndex=0;
+  card.innerHTML='<div class="icon">📞</div><div class="name">Call '+number+'</div>';
+  const panel=document.createElement("div");
+  panel.className="panel";
+  panel.innerHTML='<small>Dials this number using your phone\u2019s call app.</small>'+
+    '<div class="row"><button class="act primary" data-act="call">Call now</button></div>';
+  card.addEventListener("click",()=>{
+    const open=panel.classList.contains("open");
+    closeOthers(panel);
+    panel.classList.toggle("open",!open);
+  });
+  panel.querySelector('[data-act="call"]').addEventListener("click",ev=>{ev.stopPropagation();location.href="tel:"+number});
+  const wrap=document.createElement("div");
+  wrap.append(card,panel);
+  return wrap;
+}
+
+function render(query){
+  grid.textContent="";
+  const term=query.trim();
+  const low=term.toLowerCase();
+  const isPhone=/^[+\d][\d\s-]{4,}$/.test(term);
+  let i=0;
+  if(isPhone){grid.append(callCard(term,0));i++;}
+  apps.filter(a=>!term||a[0].toLowerCase().includes(low)).forEach(a=>{
+    grid.append(appCard(a[0],a[1],a[2],a[3],i*40));
+    i++;
+  });
+  if(i===0){
+    const msg=document.createElement("small");
+    msg.textContent="No match \u2014 try another name, or type a phone number to call.";
+    grid.append(msg);
+  }
+}
+q.addEventListener("input",()=>render(q.value));
+</script>
+</body>
+</html>
